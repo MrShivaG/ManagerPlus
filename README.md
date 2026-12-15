@@ -74,14 +74,73 @@ The UI starts at `http://localhost:5173`. On first launch, create the single own
 
 ---
 
-## OAuth Redirect URIs
+## Getting Google (YouTube) & Meta (Facebook / Instagram) Credentials
 
-Add these exact callback URLs to your developer consoles (replace `http://localhost:4005` with your `PUBLIC_BACKEND_URL` in production):
+Replace `http://localhost:4005` below with your `PUBLIC_BACKEND_URL` (e.g. `https://api.yourdomain.com`) when deploying to production.
 
-- **Google Cloud Console (YouTube Data API v3):**
-  `http://localhost:4005/api/oauth/youtube/callback`
-- **Meta App Dashboard (Facebook Login for Business / Instagram):**
-  `http://localhost:4005/api/oauth/meta/callback`
+### 1. Google / YouTube Data API v3 Credentials
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
+2. Go to **APIs & Services → Library**, search for **YouTube Data API v3**, and click **Enable**.
+3. Configure the **OAuth consent screen** (Google Auth Platform):
+   - Choose **External** user type and fill in your App name, User support email, and Developer contact email.
+   - Under **Data Access / Scopes**, add:
+     - `https://www.googleapis.com/auth/youtube.upload`
+     - `https://www.googleapis.com/auth/youtube.readonly`
+     - `https://www.googleapis.com/auth/youtube`
+   - Under **Audience / Test users**, add the Google account emails that own your YouTube channels.
+   - *(Note: While the app is in **Testing** mode, Google refresh tokens expire after **7 days**; click **Publish App** in Production mode when ready for long-lived refresh tokens.)*
+4. Go to **APIs & Services → Credentials → + Create Credentials → OAuth client ID**:
+   - Application type: **Web application**
+   - Authorized redirect URIs:
+     ```text
+     http://localhost:4005/api/oauth/youtube/callback
+     ```
+5. Copy the **Client ID** and **Client Secret** into `backend/.env`:
+   ```env
+   GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=your-client-secret
+   GOOGLE_REDIRECT_URI=http://localhost:4005/api/oauth/youtube/callback
+   ```
+6. Restart the backend and click **Connect YouTube** inside ManagerPlus.
+
+---
+
+### 2. Meta (Facebook Pages & Instagram Business) Credentials
+
+#### Prerequisites on Facebook & Instagram
+- Switch each Instagram account to a **Professional (Business or Creator)** account and link it to a **Facebook Page** (Instagram App → **Settings → Business tools and controls / Linked Accounts** or Meta Business Suite).
+- Ensure your Facebook profile has **Full Control** on every Page inside [Meta Business Suite](https://business.facebook.com/).
+
+#### Create the Meta App
+1. Open [Meta for Developers](https://developers.facebook.com/) → **My Apps → Create App**.
+2. Choose **Business** (or select **Authenticate and request data from users with Facebook Login** / **Other → Business**).
+3. In the left sidebar, go to **Use cases** (or **Add Product**):
+   - Add **Facebook Login for Business** (or **Authenticate and request data from users with Facebook Login**) → click **Customize** / **Settings**.
+   - Under **Valid OAuth Redirect URIs**, add:
+     ```text
+     http://localhost:4005/api/oauth/meta/callback
+     ```
+   - Enable these permissions/scopes in the use case (or via a **Facebook Login for Business Configuration**):
+     - `pages_show_list`
+     - `pages_read_engagement`
+     - `pages_manage_posts`
+     - `instagram_basic`
+     - `instagram_content_publish`
+     - `business_management`
+   - *(Optional)* If your Meta App uses **Facebook Login for Business Configurations**, create a Configuration with the 6 scopes above and copy its Configuration ID into `META_LOGIN_CONFIG_ID`.
+4. Go to **App settings → Basic** and copy **App ID** and **App secret** into `backend/.env`:
+   ```env
+   META_APP_ID=your-meta-app-id
+   META_APP_SECRET=your-meta-app-secret
+   META_LOGIN_CONFIG_ID=
+   META_REDIRECT_URI=http://localhost:4005/api/oauth/meta/callback
+   META_GRAPH_VERSION=v21.0
+   ```
+   *(Also add `http://localhost:5173` / your frontend domain in **App Domains** if Meta requests it, and add yourself/testers under **App roles** while the app is in Development mode.)*
+5. Restart the backend, click **OAuth** on any profile in ManagerPlus, log into Facebook, and **select all Facebook Pages and Instagram accounts** you want to manage.
+   - If a Page is missing later, open [Facebook Business Integrations](https://www.facebook.com/settings?tab=business_tools) → **View and edit** next to your app → check all Pages and Instagram accounts, then click **Re-authenticate** in the ManagerPlus Page picker modal.
+   - *(Note: YouTube videos, Instagram Reels videos, and Facebook Page videos/photos upload directly from disk locally and on a VPS. Only Instagram **Image** posts require `PUBLIC_BACKEND_URL` to be a publicly reachable `https://` URL.)*
 
 ---
 
