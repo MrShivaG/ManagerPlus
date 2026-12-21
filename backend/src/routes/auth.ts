@@ -18,7 +18,8 @@ const WINDOW_MS = 15 * 60 * 1000;
 const failedByIp = new Map<string, { count: number; resetAt: number }>();
 
 function getClientIp(req: { ip?: string; headers?: Record<string, any> }): string {
-  return String(req.headers?.["cf-connecting-ip"] || req.headers?.["x-forwarded-for"] || req.ip || "local");
+  const raw = req.headers?.["cf-connecting-ip"] || req.headers?.["x-forwarded-for"] || req.ip || "local";
+  return String(raw).split(",")[0].trim() || "local";
 }
 
 function checkRateLimit(ip: string): { blocked: boolean; retrySec: number } {
@@ -63,6 +64,10 @@ router.get("/status", async (req, res) => {
 
 /** One-time creation of the ONLY allowed admin user (permanently locked once 1 admin exists). */
 router.post("/setup", async (req, res) => {
+  if (!getDbStatus().connected) {
+    res.status(503).json({ error: "Database offline; cannot complete setup." });
+    return;
+  }
   const existingCount = await AdminAccount.countDocuments();
   if (existingCount >= 1) {
     res.status(403).json({
@@ -94,6 +99,10 @@ router.post("/setup", async (req, res) => {
 
 /** Sign in as the single authorized admin user. */
 router.post("/login", async (req, res) => {
+  if (!getDbStatus().connected) {
+    res.status(503).json({ error: "Database offline; cannot sign in right now." });
+    return;
+  }
   const ip = getClientIp(req);
   const rl = checkRateLimit(ip);
   if (rl.blocked) {

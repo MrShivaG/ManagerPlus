@@ -199,7 +199,7 @@ export function SettingsView({ health, username, onNotify }: Props) {
       <div className="glass-panel rounded-2xl p-4 text-xs text-gh-muted flex items-center gap-2">
         <Globe className="w-4 h-4 text-gh-blue shrink-0" />
         <span>
-          Meta Graph API requires a public HTTPS <code>PUBLIC_BACKEND_URL</code> when publishing Instagram Reels or Facebook videos.
+          YouTube videos, Instagram Reels (video), and Facebook Page videos/photos upload directly from disk locally and on a VPS. Only Instagram <strong>Image</strong> posts require <code>PUBLIC_BACKEND_URL</code> to be a publicly reachable <code>https://</code> URL.
         </span>
       </div>
     </div>

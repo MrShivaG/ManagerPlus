@@ -144,18 +144,35 @@ Replace `http://localhost:4005` below with your `PUBLIC_BACKEND_URL` (e.g. `http
 
 ---
 
+## Admin Password Reset
+
+If you ever forget your single-owner admin password (without deleting your connected Profiles, Meta User session, or content entries):
+
+```bash
+cd backend
+npm run build
+npm run reset-admin -- "YourNewStrongPassword"
+# Optional: also change username
+npm run reset-admin -- "YourNewStrongPassword" "newusername"
+```
+
+---
+
 ## Production Deployment
 
-1. **Backend (VPS — `1 GB RAM / 2 vCPU / 30 GB Disk`):**
+1. **MongoDB Atlas Network Access:** Add your VPS public IP (or `0.0.0.0/0` if using a dynamic IP) under **Network Access** in MongoDB Atlas.
+2. **Backend (VPS — `1 GB RAM / 2 vCPU / 30 GB Disk`):**
    ```bash
    cd backend
    npm install
    npm run build
    npm start   # runs: node --max-old-space-size=512 dist/server.js
    ```
-   Configure `PUBLIC_BACKEND_URL=https://api.yourdomain.com`, `FRONTEND_URL=https://your-site.pages.dev`, `MONGODB_URI`, `TOKEN_ENCRYPTION_SECRET`, and OAuth env vars in `backend/.env`.
+   - Set `PUBLIC_BACKEND_URL=https://api.yourdomain.com`, `FRONTEND_URL=https://your-site.pages.dev`, `MONGODB_URI`, `TOKEN_ENCRYPTION_SECRET`, and OAuth env vars in `backend/.env`.
+   - Keep the **same `TOKEN_ENCRYPTION_SECRET`** across migrations if you already saved YouTube/Meta OAuth tokens in MongoDB.
+   - `GOOGLE_REDIRECT_URI` and `META_REDIRECT_URI` automatically default to `${PUBLIC_BACKEND_URL}/api/oauth/youtube/callback` and `${PUBLIC_BACKEND_URL}/api/oauth/meta/callback` unless explicitly overridden (remember to add those production URLs to Google Cloud & Meta App dashboards).
 
-2. **Frontend (Cloudflare Pages):**
+3. **Frontend (Cloudflare Pages):**
    - Root directory: `frontend`
    - Build command: `npm run build`
    - Output directory: `dist`

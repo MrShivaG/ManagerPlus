@@ -13,6 +13,7 @@ import oauthRouter from "./routes/oauth.js";
 import dashboardRouter from "./routes/dashboard.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(
   cors({
