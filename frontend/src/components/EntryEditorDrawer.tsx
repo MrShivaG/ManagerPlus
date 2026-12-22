@@ -371,7 +371,11 @@ export function EntryEditorDrawer({ entry, onClose, onUpdated, onDeleted, onNoti
 
                 <div>
                   <label className="block text-xs text-gh-muted mb-1">
-                    {tab === "youtube" ? "YouTube Title (max 100 chars)" : `${tab} Title`}
+                    {tab === "youtube"
+                      ? "YouTube Title (max 100 chars)"
+                      : tab === "instagram"
+                        ? "Instagram Headline (prepended to caption if not already included)"
+                        : `${tab} Title`}
                   </label>
                   <input
                     value={activePlatform.title}
@@ -388,6 +392,11 @@ export function EntryEditorDrawer({ entry, onClose, onUpdated, onDeleted, onNoti
                   <textarea
                     rows={4}
                     value={activePlatform.description}
+                    placeholder={
+                      tab === "instagram"
+                        ? "Main Reel/post caption shown on Instagram (max 2,200 chars incl. hashtags)"
+                        : ""
+                    }
                     onChange={(e) => updatePlatformField(tab, "description", e.target.value)}
                     className="w-full px-3 py-2 text-sm gh-input"
                   />
@@ -579,7 +588,9 @@ export function EntryEditorDrawer({ entry, onClose, onUpdated, onDeleted, onNoti
                         Share Reel to Profile Grid Feed
                       </label>
                       <div>
-                        <label className="block text-gh-muted mb-1">First Comment (Hashtags / CTA)</label>
+                        <label className="block text-gh-muted mb-1">
+                          First Comment (Optional — posted as a comment, not caption)
+                        </label>
                         <input
                           value={activePlatform.firstComment || ""}
                           onChange={(e) =>

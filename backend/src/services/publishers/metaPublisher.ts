@@ -385,10 +385,23 @@ export async function publishToInstagram(
 
   const token = decryptSecret(ig.accessToken);
   const target = entry.platforms.instagram;
-  const tagText = target.tags.length
-    ? "\n\n" + target.tags.map((t) => `#${t.replace(/[^a-zA-Z0-9_]/g, "")}`).join(" ")
+  const igTags = (target.tags?.length ? target.tags : entry.tags || []).slice(0, 30);
+  const tagText = igTags.length
+    ? "\n\n" +
+      igTags
+        .map((t) => `#${t.replace(/[^a-zA-Z0-9_]/g, "")}`)
+        .filter((h) => h.length > 1)
+        .join(" ")
     : "";
-  const caption = `${target.description || entry.description}${tagText}`.trim();
+  const rawTitle = (target.title || entry.title || "").trim();
+  const rawDesc = (target.description || entry.description || "").trim();
+  const bodyText =
+    rawDesc && rawTitle && !rawDesc.toLowerCase().startsWith(rawTitle.toLowerCase())
+      ? `${rawTitle}\n\n${rawDesc}`
+      : rawDesc || rawTitle;
+  const fullCaption = `${bodyText}${tagText}`.trim();
+  // Instagram Graph API enforces a 2,200-character cap on captions
+  const caption = fullCaption.length > 2200 ? `${fullCaption.slice(0, 2197)}...` : fullCaption;
 
   let creationId = "";
 
