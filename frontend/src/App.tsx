@@ -77,7 +77,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!toast) return;
+    if (!toast || toast.isError) return;
     const t = setTimeout(() => setToast(null), 6000);
     return () => clearTimeout(t);
   }, [toast]);
@@ -429,8 +429,14 @@ export default function App() {
               )}
               <span>{toast.msg}</span>
             </div>
-            <button onClick={() => setToast(null)} className="text-gh-muted hover:text-gh-text">
-              <X className="w-3.5 h-3.5" />
+            <button
+              type="button"
+              onClick={() => setToast(null)}
+              aria-label="Close notification"
+              title="Dismiss"
+              className="p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 text-current opacity-75 hover:opacity-100 shrink-0 transition"
+            >
+              <X className="w-4 h-4" />
             </button>
           </div>
         )}

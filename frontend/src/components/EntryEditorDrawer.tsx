@@ -355,8 +355,17 @@ export function EntryEditorDrawer({ entry, onClose, onUpdated, onDeleted, onNoti
                 </div>
 
                 {activePlatform.lastError && (
-                  <div className="p-2.5 rounded-xl bg-gh-red/15 border border-gh-red/30 text-xs text-gh-red">
-                    Last Error: {activePlatform.lastError}
+                  <div className="p-2.5 rounded-xl bg-gh-red/15 border border-gh-red/30 text-xs text-gh-red flex items-start justify-between gap-2">
+                    <span className="break-words">Last Error: {activePlatform.lastError}</span>
+                    <button
+                      type="button"
+                      onClick={() => updatePlatformField(tab, "lastError", "")}
+                      aria-label="Dismiss error"
+                      title="Dismiss error"
+                      className="p-0.5 rounded-md hover:bg-gh-red/20 text-gh-red shrink-0 transition"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 )}
 

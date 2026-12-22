@@ -365,6 +365,9 @@ router.patch("/:id", async (req, res) => {
       if (incoming.publishStatus !== undefined && cur.publishStatus !== "published") {
         cur.publishStatus = incoming.publishStatus;
       }
+      if (incoming.lastError !== undefined) {
+        cur.lastError = String(incoming.lastError);
+      }
     }
   }
 

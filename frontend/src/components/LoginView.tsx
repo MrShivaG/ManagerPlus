@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Eye, EyeOff, Lock, Moon, ShieldCheck, Sun } from "lucide-react";
+import { Eye, EyeOff, Lock, Moon, ShieldCheck, Sun, X } from "lucide-react";
 import { api, setStoredToken } from "../api";
 
 interface Props {
@@ -75,8 +75,17 @@ export function LoginView({ needsSetup, darkMode, onToggleTheme, onAuthenticated
         </div>
 
         {error && (
-          <div className="p-3 rounded-xl bg-gh-red/15 border border-gh-red/35 text-xs text-gh-red">
-            {error}
+          <div className="p-3 rounded-xl bg-gh-red/15 border border-gh-red/35 text-xs text-gh-red flex items-start justify-between gap-2">
+            <span className="break-words">{error}</span>
+            <button
+              type="button"
+              onClick={() => setError("")}
+              aria-label="Close error"
+              title="Dismiss error"
+              className="p-0.5 rounded-md hover:bg-gh-red/20 text-gh-red shrink-0 transition"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
           </div>
         )}
 
