@@ -144,6 +144,16 @@ export function LoginView({ needsSetup, darkMode, onToggleTheme, onAuthenticated
                 : "Sign In"}
           </button>
         </form>
+
+        <div className="pt-2 border-t border-gh-border flex items-center justify-center gap-3 text-[11px] text-gh-muted">
+          <a href="/privacy.html" className="hover:text-gh-text underline">
+            Privacy Policy
+          </a>
+          <span>·</span>
+          <a href="/terms.html" className="hover:text-gh-text underline">
+            Terms of Service
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — ManagerPlus</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f6f8fb;
+        color: #0f172a;
+        line-height: 1.65;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background: #0d1117; color: #e6edf3; }
+        .card { background: #161b22 !important; border-color: #30363d !important; }
+        .muted { color: #8b949e !important; }
+        a { color: #58a6ff !important; }
+      }
+      .wrap { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      }
+      h1 { margin-top: 0; font-size: 1.75rem; }
+      h2 { margin-top: 1.75rem; font-size: 1.15rem; }
+      .muted { color: #475569; font-size: 0.92rem; }
+      ul { padding-left: 20px; }
+      a { color: #6d28d9; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .nav { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.25); font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="card">
+        <h1>Privacy Policy — ManagerPlus</h1>
+        <p class="muted">Last updated: December 23, 2026 · Owner: Shiva Ahirwar (shivaahirwar.dev)</p>
+
+        <p>
+          <strong>ManagerPlus</strong> is a private, single-owner social media scheduling and publishing
+          dashboard used solely by its owner to manage and schedule uploads to their own connected
+          YouTube channels, Facebook Pages, and Instagram Business accounts. Public sign-ups are
+          disabled.
+        </p>
+
+        <h2>1. Information Accessed via OAuth</h2>
+        <ul>
+          <li>
+            <strong>Google / YouTube Data API v3:</strong> When authorized by the owner, ManagerPlus
+            accesses channel identifiers/titles, playlist metadata, and video upload permissions
+            (<code>youtube.upload</code>, <code>youtube.readonly</code>, <code>youtube</code>) solely
+            to upload and manage scheduled videos chosen by the owner.
+          </li>
+          <li>
+            <strong>Meta Graph API (Facebook &amp; Instagram):</strong> When authorized by the owner,
+            ManagerPlus accesses managed Facebook Page IDs/names, connected Instagram Business user
+            IDs/usernames, and publishing permissions solely to publish posts and Reels scheduled by
+            the owner.
+          </li>
+        </ul>
+
+        <h2>2. Data Storage &amp; Security</h2>
+        <ul>
+          <li>OAuth access and refresh tokens are encrypted at rest (AES-256-GCM) inside the owner's private database.</li>
+          <li>ManagerPlus does not sell, rent, advertise with, or share any API data or tokens with third parties.</li>
+          <li>Uploaded media files are stored only on the owner's private server to complete scheduled uploads.</li>
+        </ul>
+
+        <h2>3. Google API Services User Data Policy</h2>
+        <p>
+          ManagerPlus's use and transfer of information received from Google APIs strictly adheres to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer">
+            Google API Services User Data Policy
+          </a>, including the Limited Use requirements.
+        </p>
+
+        <h2>4. Revoking Access &amp; Data Deletion</h2>
+        <p>
+          Connected accounts and stored tokens can be disconnected at any time directly inside
+          ManagerPlus (<strong>Profiles → Disconnect</strong>), or revoked externally via
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noreferrer">Google Account Permissions</a>
+          and
+          <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noreferrer">Facebook Business Integrations</a>.
+        </p>
+
+        <h2>5. Contact</h2>
+        <p>
+          For privacy or data deletion inquiries, contact:
+          <a href="mailto:shivaahirwar2005@gmail.com">shivaahirwar2005@gmail.com</a>
+        </p>
+
+        <div class="nav">
+          <a href="/">← Back to ManagerPlus</a> · <a href="/terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
